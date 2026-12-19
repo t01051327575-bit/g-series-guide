@@ -3585,6 +3585,12 @@ textarea {
   color: var(--mint-700);
 }
 
+.diag-bubble .diag-rec-guide {
+  color: var(--mint-700);
+  text-decoration: none;
+  font-weight: 800;
+}
+
 .diag-rec-guide:hover {
   background: var(--mint-200);
 }
@@ -3592,6 +3598,12 @@ textarea {
 .diag-rec-live {
   background: var(--navy-900);
   color: #ffffff;
+}
+
+.diag-bubble .diag-rec-live {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 800;
 }
 
 .diag-rec-live:hover {
