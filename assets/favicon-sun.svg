@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="따뜻한 해">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#24436B" />
+      <stop offset="100%" stop-color="#12233C" />
+    </linearGradient>
+    <radialGradient id="sunCore" cx="40%" cy="34%" r="70%">
+      <stop offset="0%" stop-color="#FFF7B8" />
+      <stop offset="42%" stop-color="#FFD52E" />
+      <stop offset="78%" stop-color="#FFA01C" />
+      <stop offset="100%" stop-color="#F5741A" />
+    </radialGradient>
+    <linearGradient id="sunRay" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="60">
+      <stop offset="0%" stop-color="#FFD23A" />
+      <stop offset="100%" stop-color="#FF7F1C" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#tile)" />
+  <g stroke="url(#sunRay)" stroke-width="7.5" stroke-linecap="round">
+    <line x1="32.00" y1="11.50" x2="32.00" y2="5.50" />
+    <line x1="46.50" y1="17.50" x2="50.74" y2="13.26" />
+    <line x1="52.50" y1="32.00" x2="58.50" y2="32.00" />
+    <line x1="46.50" y1="46.50" x2="50.74" y2="50.74" />
+    <line x1="32.00" y1="52.50" x2="32.00" y2="58.50" />
+    <line x1="17.50" y1="46.50" x2="13.26" y2="50.74" />
+    <line x1="11.50" y1="32.00" x2="5.50" y2="32.00" />
+    <line x1="17.50" y1="17.50" x2="13.26" y2="13.26" />
+  </g>
+  <circle cx="32" cy="32" r="13.5" fill="url(#sunCore)" />
+</svg>

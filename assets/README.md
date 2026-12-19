@@ -24,3 +24,9 @@
 - 3D 벌집 그물망(`honeycomb-net.glb`) 히어로를 네이비 배경에서 Playwright로 캡처해 합성했습니다.
 - 문구: “굿모닝펫동물병원 / G-시리즈 A~Z / 그물망 28종 연결 도구 / GHN · G-30-N · G-SOS-N · G-CARE 30 / 1~2인 동물병원 실전 AI·자동화 그물망 28종”.
 - 문구·배치를 바꿀 때는 1200×630 크기, 좌우 84px·상하 50~58px 안전여백을 지켜 교체하고, `index.html`·`guides/*.html`의 `og:image:width/height`(1200/630)를 함께 맞춥니다.
+
+## assets/favicon-sun.svg — 따뜻한 해 ☀️ 파비콘
+
+`index.html`과 `guides/*.html` 29개 페이지의 `<link rel="icon" type="image/svg+xml">`가 쓰는 SVG 파비콘입니다.
+- 네이비 둥근 네모 위에 주황·골드 그라데이션 해(8줄기 햇살 + 해 코어)를 얹어, 16×16 브라우저 탭에서도 색과 모양이 또렷합니다.
+- ※ 햇살 줄기에 그라데이션을 쓸 때는 `gradientUnits="userSpaceOnUse"`를 꼭 지정해야 가로·세로 줄기가 사라지지 않습니다.
