@@ -27,15 +27,17 @@
       </a>
 
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="#features">3가지 차별점</a>
-        <a href="#core-tools">핵심 기능 4선</a>
-        <a href="#az-directory">A~Z 26종</a>
-        <a href="#visit-cta">오시는 길·문의</a>
+        <a href="#features" data-track="nav:features">3가지 차별점</a>
+        <a href="#core-tools" data-track="nav:core-tools">핵심 기능 4선</a>
+        <a href="#az-directory" data-track="nav:az-directory">A~Z 26종</a>
+        <a href="#diagnosis" data-track="nav:diagnosis">맞춤 진단</a>
+        <a href="#lectures" data-track="nav:lectures">강의·교육</a>
+        <a href="#visit-cta" data-track="nav:visit-cta">오시는 길·문의</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-outline-sm" data-open-modal="inquiry">참관·도입 문의</button>
-        <a class="btn btn-primary-sm" href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer">
+        <button type="button" class="btn btn-outline-sm" data-open-modal="inquiry" data-track="nav:inquiry" data-track-label="헤더 · 참관·도입 문의">참관·도입 문의</button>
+        <a class="btn btn-primary-sm" href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer" data-track="nav:portal" data-track-label="헤더 · 포털 체험">
           포털 체험
         </a>
       </div>
@@ -52,15 +54,17 @@
         <a href="#features">3가지 차별점</a>
         <a href="#core-tools">대표 핵심 기능 4선</a>
         <a href="#az-directory">A~Z 26종 전체 구성</a>
+        <a href="#diagnosis">우리 병원 맞춤 4단계 진단</a>
+        <a href="#lectures">진심경영멘토 강의·교육 이력</a>
         <a href="#visit-cta">병원 오시는 길 &amp; 문의</a>
         <div class="mobile-nav-ctas">
-          <a class="btn btn-primary btn-block" href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-primary btn-block" href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer" data-track="mobile-nav:portal">
             포털 체험하기 ↗
           </a>
-          <a class="btn btn-mint btn-block" href="https://t01051327575-bit.github.io/petmate-guide/gen.html" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-mint btn-block" href="https://t01051327575-bit.github.io/petmate-guide/gen.html" target="_blank" rel="noopener noreferrer" data-track="mobile-nav:gen">
             참관 신청 바로가기 ↗
           </a>
-          <button type="button" class="btn btn-secondary btn-block" data-open-modal="inquiry">
+          <button type="button" class="btn btn-secondary btn-block" data-open-modal="inquiry" data-track="mobile-nav:inquiry">
             참관·도입 문의 (카톡·직통)
           </button>
         </div>
@@ -71,6 +75,11 @@
   <main id="main-content">
     <!-- HERO SECTION -->
     <section class="hero" aria-labelledby="hero-title">
+      <!-- 3D 육각형 벌집 그물망 배경: WebGL(Three.js + GLB) 우선, 미지원 시 2D Canvas 폴백 -->
+      <div class="hero-3d-stage" aria-hidden="true">
+        <canvas id="hero-3d-net" class="hero-3d-net"></canvas>
+        <canvas id="hero-3d-webgl" class="hero-3d-webgl" hidden></canvas>
+      </div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="eyebrow-row">
@@ -106,16 +115,16 @@
           </div>
 
           <div class="hero-cta-group">
-            <a class="btn btn-primary btn-lg" href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary btn-lg" href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer" data-track="hero:portal" data-track-label="히어로 · 포털 체험하기">
               포털 체험하기
               <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M5 15L15 5M15 5H7.5M15 5V12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
-            <a class="btn btn-mint btn-lg" href="https://t01051327575-bit.github.io/petmate-guide/gen.html" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-mint btn-lg" href="https://t01051327575-bit.github.io/petmate-guide/gen.html" target="_blank" rel="noopener noreferrer" data-track="hero:gen" data-track-label="히어로 · 참관 신청 바로가기">
               참관 신청 바로가기 ↗
             </a>
-            <button type="button" class="btn btn-secondary btn-lg" data-open-modal="inquiry">
+            <button type="button" class="btn btn-secondary btn-lg" data-open-modal="inquiry" data-track="hero:inquiry" data-track-label="히어로 · 참관·도입 문의">
               참관·도입 문의
             </button>
           </div>
@@ -301,7 +310,7 @@
               maxlength="24"
               autocomplete="off"
             />
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-primary" data-track="preview:submit" data-track-label="범용 체험 · 병원명 미리보기">
               이 이름으로 체험 ↗
             </button>
           </form>
@@ -341,7 +350,7 @@
               <p>진료실 문진 시간을 크게 단축하고, 보호자가 깜빡하기 쉬운 증상과 혹 위치 기록을 놓치지 않습니다.</p>
             </div>
             <div class="core-actions">
-              <a class="core-link" href="https://t01051327575-bit.github.io/petmate-guide/ghn.html" target="_blank" rel="noopener noreferrer">
+              <a class="core-link" href="https://t01051327575-bit.github.io/petmate-guide/ghn.html" target="_blank" rel="noopener noreferrer" data-track="core:open:H" data-track-label="핵심기능 · G-H-N 건강관리표 열기">
                 G-H-N 직접 열어보기 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -367,7 +376,7 @@
               <p>구두 전달 오류와 시술 누락을 원천 차단하며, 하루 진료 흐름과 마감 요약까지 한눈에 파악됩니다.</p>
             </div>
             <div class="core-actions">
-              <a class="core-link" href="https://t01051327575-bit.github.io/petmate-guide/gcn.html" target="_blank" rel="noopener noreferrer">
+              <a class="core-link" href="https://t01051327575-bit.github.io/petmate-guide/gcn.html" target="_blank" rel="noopener noreferrer" data-track="core:open:C" data-track-label="핵심기능 · G-C-N 진료보드 열기">
                 G-C-N 직접 열어보기 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -397,10 +406,10 @@
               <p>전문적이고 일관된 사후 안내로 보호자 신뢰도를 높이고, 원장님의 카톡 작성 피로도를 획기적으로 줄입니다.</p>
             </div>
             <div class="core-actions core-actions-dual">
-              <a class="core-link" href="https://t01051327575-bit.github.io/petmate-guide/gdn.html" target="_blank" rel="noopener noreferrer">
+              <a class="core-link" href="https://t01051327575-bit.github.io/petmate-guide/gdn.html" target="_blank" rel="noopener noreferrer" data-track="core:open:D" data-track-label="핵심기능 · G-D-N 검사해설 열기">
                 G-D-N 검사해설 <span aria-hidden="true">→</span>
               </a>
-              <a class="core-link" href="https://t01051327575-bit.github.io/petmate-guide/gtn.html" target="_blank" rel="noopener noreferrer">
+              <a class="core-link" href="https://t01051327575-bit.github.io/petmate-guide/gtn.html" target="_blank" rel="noopener noreferrer" data-track="core:open:T" data-track-label="핵심기능 · G-T-N 카톡안내 열기">
                 G-T-N 카톡안내 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -426,7 +435,7 @@
               <p>마약류 보고 지연 리스크를 예방하고, 수술 전 금식 안내부터 마취·동의서 기록까지 빈틈없는 안전망을 완성합니다.</p>
             </div>
             <div class="core-actions">
-              <a class="core-link" href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer">
+              <a class="core-link" href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer" data-track="core:open:net" data-track-label="핵심기능 · 포털 전체 연동 확인">
                 포털에서 전체 연동 확인 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -533,10 +542,37 @@
 
         <div class="az-footer-note">
           <p>각 카드를 누르면 분당 굿모닝펫동물병원 실제 포털의 해당 도구 페이지로 바로 이동해 체험할 수 있습니다.</p>
-          <a class="btn btn-outline" href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-outline" href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer" data-track="az:portal-all" data-track-label="A~Z · 전체 포털 열기">
             A~Z 전체 포털 열기 ↗
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3-2: 우리 병원 맞춤 G-시리즈 4단계 진단 -->
+    <section class="section section-diagnosis" id="diagnosis" aria-labelledby="diag-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-kicker">G-SERIES 4-STEP CHECK</span>
+          <h2 id="diag-title" class="section-title">우리 병원 맞춤 G-시리즈 4단계 진단</h2>
+          <p class="section-subtitle">
+            병원 인원과 가장 먼저 덜고 싶은 일, 진료 운영 스타일을 톡톡 눌러 주시면
+            조건에 가장 잘 맞는 <strong>G-시리즈 핵심 3~4종</strong>을 바로 추천해 드립니다.
+          </p>
+        </header>
+
+        <div class="diag-panel" id="diagPanel">
+          <div class="diag-topbar">
+            <span class="diag-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="diag-topbar-title">G-SERIES CONSULT · 4단계 맞춤 진단</span>
+            <span class="diag-topbar-status"></span>
+          </div>
+          <div class="diag-progress" id="diagProgress" aria-hidden="true"></div>
+          <div class="diag-stage" id="diagStage" aria-live="polite"></div>
+        </div>
+        <noscript>
+          <p class="diag-noscript">진단은 자바스크립트를 켜면 바로 사용할 수 있습니다. 아래 A~Z 26종 목록에서도 모든 도구를 보실 수 있습니다.</p>
+        </noscript>
       </div>
     </section>
 
@@ -596,6 +632,105 @@
       </div>
     </section>
 
+    <!-- SECTION 4-2: 유희진 진심경영멘토 강의·교육 이력 -->
+    <section class="section section-lecture" id="lectures" aria-labelledby="lectures-title">
+      <div class="lecture-pattern" aria-hidden="true"></div>
+      <div class="container lecture-inner">
+        <header class="lecture-head">
+          <span class="lecture-kicker">LECTURES &amp; EDUCATION</span>
+          <h2 id="lectures-title" class="lecture-title">현장에서 검증한 운영을,<br />강의와 교육으로 나눕니다</h2>
+          <p class="lecture-subtitle">
+            분당 굿모닝펫동물병원 <strong>유희진 진심경영멘토(경영부원장)</strong>이
+            전국 수의사·동물보건사·학생과 보호자를 만나 온 강의·교육 이력입니다.
+          </p>
+        </header>
+
+        <div class="lecture-stats" role="list" aria-label="강의·교육 핵심 실적">
+          <div class="lecture-stat" role="listitem">
+            <span class="lecture-stat-hex" aria-hidden="true">1~6</span>
+            <strong class="lecture-stat-label">기 정규 과정</strong>
+            <p>아이해듀 「동물병원 원내 실무과정」 1~6기 연자<br /><span>기수별 만족도 4.6~4.99점 / 5점 만점</span></p>
+          </div>
+          <div class="lecture-stat" role="listitem">
+            <span class="lecture-stat-hex" aria-hidden="true">300</span>
+            <strong class="lecture-stat-label">명 연수교육</strong>
+            <p>경기북부수의컨퍼런스(킨텍스) 동물보건사 연수교육 강연<br /><span>2026. 11. 8. 킨텍스 제2전시장</span></p>
+          </div>
+          <div class="lecture-stat" role="listitem">
+            <span class="lecture-stat-hex" aria-hidden="true">42</span>
+            <strong class="lecture-stat-label">명 무료 참관</strong>
+            <p>굿모닝펫 투어 신청·방문<br /><span>수의사·동물보건사·학생 · 보호자 원데이 클래스 운영</span></p>
+          </div>
+          <div class="lecture-stat lecture-stat-award" role="listitem">
+            <span class="lecture-stat-hex" aria-hidden="true">대상</span>
+            <strong class="lecture-stat-label">교육 부문 대상</strong>
+            <p>2026 대한민국 반려동물 문화대상<br /><span>뉴스1 대표이사상</span></p>
+          </div>
+        </div>
+
+        <ol class="lecture-timeline" aria-label="강의·교육 이력 목록">
+          <li class="lecture-item">
+            <span class="lecture-tag tag-course">정규 과정</span>
+            <div class="lecture-item-body">
+              <h3>아이해듀 「동물병원 원내 실무과정」 1~6기 연자</h3>
+              <p>1~2인 동물병원의 원내 실무를 6기 정규 과정으로 나눴습니다. 기수별 만족도 4.6~4.99점(5점 만점).</p>
+            </div>
+          </li>
+          <li class="lecture-item">
+            <span class="lecture-tag tag-conference">컨퍼런스</span>
+            <div class="lecture-item-body">
+              <h3>제20회 서울수의임상컨퍼런스 강연</h3>
+              <p>서울수의임상컨퍼런스 무대에서 임상·운영 노하우를 발표했습니다.</p>
+            </div>
+          </li>
+          <li class="lecture-item">
+            <span class="lecture-tag tag-conference">연수교육</span>
+            <div class="lecture-item-body">
+              <h3>경기북부수의컨퍼런스(킨텍스) 동물보건사 연수교육 — 300명 대상 강연</h3>
+              <p>2026년 11월 8일 킨텍스 제2전시장에서 동물보건사 300명을 대상으로 강연했습니다.</p>
+            </div>
+          </li>
+          <li class="lecture-item">
+            <span class="lecture-tag tag-conference">컨퍼런스</span>
+            <div class="lecture-item-body">
+              <h3>2026 부산 수의사 컨퍼런스(BVC) — ‘주 2.5일 진료 운영’ 발표</h3>
+              <p>부산 수의사 컨퍼런스에서 주 2.5일 진료로도 빈틈없이 돌아가는 고효율 운영 시스템을 소개했습니다.</p>
+            </div>
+          </li>
+          <li class="lecture-item">
+            <span class="lecture-tag tag-webinar">웨비나·특강</span>
+            <div class="lecture-item-body">
+              <h3>베터빌 무료 웨비나 · 충북대 특강</h3>
+              <p>온라인 무료 웨비나와 대학 특강으로 병원 경영·실무 사례를 전달했습니다.</p>
+            </div>
+          </li>
+          <li class="lecture-item">
+            <span class="lecture-tag tag-tour">참관·클래스</span>
+            <div class="lecture-item-body">
+              <h3>굿모닝펫 투어 &amp; 보호자 원데이 클래스 운영</h3>
+              <p>수의사·동물보건사·학생 무료 참관 투어에 42명이 신청·방문했고, 보호자 대상 원데이 클래스도 운영하고 있습니다.</p>
+            </div>
+          </li>
+          <li class="lecture-item lecture-item-award">
+            <span class="lecture-tag tag-award">수상</span>
+            <div class="lecture-item-body">
+              <h3>2026 대한민국 반려동물 문화대상 — 교육 부문 대상 (뉴스1 대표이사상)</h3>
+              <p>반려동물 문화 발전과 교육에 기여한 공로를 인정받아 교육 부문 대상을 수상했습니다.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="lecture-cta">
+          <a class="btn btn-mint btn-lg" href="https://t01051327575-bit.github.io/goodmorningpet-home/mentor.html" target="_blank" rel="noopener noreferrer" data-track="lectures:mentor" data-track-label="강의·교육 · 진심경영멘토 소개">
+            진심경영멘토 소개 보기 ↗
+          </a>
+          <a class="btn btn-lecture-outline btn-lg" href="https://t01051327575-bit.github.io/petmate-guide/gen.html" target="_blank" rel="noopener noreferrer" data-track="lectures:gen" data-track-label="강의·교육 · 무료 참관 신청">
+            무료 참관 신청 바로가기 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 5: 하단 CTA & 병원 오시는 길 -->
     <section class="section section-cta-wrap" id="visit-cta" aria-labelledby="cta-title">
       <div class="container">
@@ -609,13 +744,13 @@
             </p>
           </div>
           <div class="cta-banner-actions">
-            <a class="btn btn-mint btn-lg" href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-mint btn-lg" href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer" data-track="cta:portal" data-track-label="하단 CTA · 포털 체험하기">
               포털 체험하기 ↗
             </a>
-            <a class="btn btn-navy-outline btn-lg" href="https://t01051327575-bit.github.io/petmate-guide/gen.html" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-navy-outline btn-lg" href="https://t01051327575-bit.github.io/petmate-guide/gen.html" target="_blank" rel="noopener noreferrer" data-track="cta:gen" data-track-label="하단 CTA · 참관 신청 바로가기">
               참관 신청 바로가기 ↗
             </a>
-            <button type="button" class="btn btn-navy-outline btn-lg" data-open-modal="inquiry">
+            <button type="button" class="btn btn-navy-outline btn-lg" data-open-modal="inquiry" data-track="cta:inquiry" data-track-label="하단 CTA · 참관·도입 문의">
               참관·도입 문의
             </button>
           </div>
@@ -671,6 +806,8 @@
                       class="btn btn-contact-copy"
                       data-copy-kakao="goodpet"
                       data-feedback-target="locationKakaoFeedback"
+                      data-track="location:kakao-copy"
+                      data-track-label="오시는 길 · 카톡 ID 복사"
                     >
                       ID 복사
                     </button>
@@ -685,7 +822,7 @@
                     <span class="contact-value">
                       유희진 경영부원장 <strong class="nowrap">010-3993-2005</strong>
                     </span>
-                    <a class="btn btn-contact-call" href="tel:01039932005">
+                    <a class="btn btn-contact-call" href="tel:01039932005" data-track="location:call" data-track-label="오시는 길 · 전화 걸기">
                       전화 걸기
                     </a>
                   </div>
@@ -715,10 +852,10 @@
             </div>
 
             <div class="location-cta-stack">
-              <a class="btn btn-mint btn-block" href="https://t01051327575-bit.github.io/petmate-guide/gen.html" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-mint btn-block" href="https://t01051327575-bit.github.io/petmate-guide/gen.html" target="_blank" rel="noopener noreferrer" data-track="location:gen" data-track-label="오시는 길 · 참관 신청 (G-E-N)">
                 참관 신청 바로가기 (G-E-N) ↗
               </a>
-              <button type="button" class="btn btn-primary btn-block" data-open-modal="inquiry">
+              <button type="button" class="btn btn-primary btn-block" data-open-modal="inquiry" data-track="location:inquiry" data-track-label="오시는 길 · 참관·도입 문의">
                 참관·도입 문의 (카톡·직통 안내)
               </button>
             </div>
@@ -737,9 +874,10 @@
         <p class="footer-slogan">G = Goodmorningpet · A~Z = 26개 연결 · N = Net(그물망)</p>
       </div>
       <div class="footer-links">
-        <a href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer">포털 체험하기</a>
-        <a href="https://t01051327575-bit.github.io/petmate-guide/gen.html" target="_blank" rel="noopener noreferrer">G-E-N 참관·교육</a>
-        <a href="#top">맨 위로 ↑</a>
+        <a href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer" data-track="footer:portal">포털 체험하기</a>
+        <a href="https://t01051327575-bit.github.io/petmate-guide/gen.html" target="_blank" rel="noopener noreferrer" data-track="footer:gen">G-E-N 참관·교육</a>
+        <a href="#top" data-track="footer:top">맨 위로 ↑</a>
+        <a href="?stats=1" class="footer-stats-link" title="관리자 클릭 통계" data-track="footer:stats">통계</a>
       </div>
     </div>
   </footer>
@@ -752,6 +890,8 @@
     aria-pressed="false"
     aria-label="배경음악 켜기"
     title="잔잔한 피아노 배경음악 켜기/끄기"
+    data-track="music:toggle"
+    data-track-label="배경음악 토글"
   >
     <span class="music-icon" aria-hidden="true">🎵</span>
     <span class="music-bars" aria-hidden="true">
@@ -764,10 +904,10 @@
 
   <!-- 모바일 하단 고정 CTA 바 -->
   <div class="mobile-sticky-bar" aria-label="빠른 실행 버튼">
-    <a class="btn btn-primary" href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer">
+    <a class="btn btn-primary" href="https://t01051327575-bit.github.io/petmate-guide/net.html" target="_blank" rel="noopener noreferrer" data-track="sticky:portal" data-track-label="모바일 하단바 · 포털 체험하기">
       포털 체험하기
     </a>
-    <button type="button" class="btn btn-secondary" data-open-modal="inquiry">
+    <button type="button" class="btn btn-secondary" data-open-modal="inquiry" data-track="sticky:inquiry" data-track-label="모바일 하단바 · 참관·도입 문의">
       참관·도입 문의
     </button>
   </div>
@@ -788,7 +928,7 @@
       </p>
 
       <div class="modal-quick-links">
-        <a class="quick-contact-card quick-contact-gen" href="https://t01051327575-bit.github.io/petmate-guide/gen.html" target="_blank" rel="noopener noreferrer">
+        <a class="quick-contact-card quick-contact-gen" href="https://t01051327575-bit.github.io/petmate-guide/gen.html" target="_blank" rel="noopener noreferrer" data-track="modal:gen" data-track-label="문의 모달 · 참관 신청 페이지">
           <div class="quick-contact-main">
             <span class="g-code g-code-xs" aria-hidden="true"><span class="g-affix">G-</span><span class="g-mid">E</span><span class="g-affix">-N</span></span>
             <div>
@@ -812,6 +952,8 @@
             class="btn btn-contact-copy"
             data-copy-kakao="goodpet"
             data-feedback-target="modalKakaoFeedback"
+            data-track="modal:kakao-copy"
+            data-track-label="문의 모달 · 카톡 ID 복사"
           >
             ID 복사
           </button>
@@ -826,7 +968,7 @@
               <span>참관 일정 및 G-시리즈 도입·맞춤 세팅 직통 상담</span>
             </div>
           </div>
-          <a class="btn btn-contact-call" href="tel:01039932005">
+          <a class="btn btn-contact-call" href="tel:01039932005" data-track="modal:call" data-track-label="문의 모달 · 전화 걸기">
             전화 걸기
           </a>
         </div>
@@ -862,12 +1004,23 @@
           <textarea id="inqMemo" rows="2" placeholder="예: 다음 주 수요일 오후 참관 희망 / 1인 병원 진료보드·카톡안내 도입 문의"></textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-block">문의 문구 복사하기</button>
+        <button type="submit" class="btn btn-primary btn-block" data-track="modal:form-copy" data-track-label="문의 모달 · 문의 문구 복사">문의 문구 복사하기</button>
         <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>
 
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="honeycomb.js"></script>
+  <script src="analytics.js"></script>
   <script src="app.js"></script>
+  <script type="module" src="honeycomb3d.js"></script>
 </body>
 </html>

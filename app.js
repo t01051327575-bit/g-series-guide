@@ -232,27 +232,40 @@ function renderAZGrid(filter = "all") {
   grid.innerHTML = filtered
     .map(
       (item) => `
-      <a
-        class="az-card"
-        data-cat="${item.cat}"
-        href="${PORTAL_BASE}${item.slug}"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="G-${item.letter}-N ${item.name} (${CATEGORY_LABELS[item.cat]}) 새 창에서 체험하기"
-      >
-        <div class="az-card-top">
-          <span class="az-code" aria-hidden="true">
-            <span class="az-code-affix">G-</span><span class="az-code-letter">${item.letter}</span><span class="az-code-affix">-N</span>
-          </span>
-          <span class="az-cat-badge">${CATEGORY_LABELS[item.cat]}</span>
-        </div>
-        <div class="az-title-row">
-          <h3 class="az-name">${item.name}</h3>
-          <span class="az-en">${item.en}</span>
-        </div>
-        <p class="az-desc">${item.desc}</p>
-        <span class="az-open-hint">실제 도구 체험하기 ↗</span>
-      </a>
+      <article class="az-card" data-cat="${item.cat}">
+        <a
+          class="az-card-link"
+          href="${PORTAL_BASE}${item.slug}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="G-${item.letter}-N ${item.name} (${CATEGORY_LABELS[item.cat]}) 실제 도구 새 창에서 체험하기"
+          data-track="az:live:${item.letter}"
+          data-track-label="A~Z · G-${item.letter}-N ${item.name} 실제 도구 열기"
+        >
+          <div class="az-card-top">
+            <span class="az-code" aria-hidden="true">
+              <span class="az-code-affix">G-</span><span class="az-code-letter">${item.letter}</span><span class="az-code-affix">-N</span>
+            </span>
+            <span class="az-cat-badge">${CATEGORY_LABELS[item.cat]}</span>
+          </div>
+          <div class="az-title-row">
+            <h3 class="az-name">${item.name}</h3>
+            <span class="az-en">${item.en}</span>
+          </div>
+          <p class="az-desc">${item.desc}</p>
+          <span class="az-open-hint">실제 도구 체험하기 ↗</span>
+        </a>
+        <a
+          class="az-guide-link"
+          href="guides/g${item.letter.toLowerCase()}n.html"
+          aria-label="G-${item.letter}-N ${item.name} 1장 안내문 보기"
+          data-track="az:guide:${item.letter}"
+          data-track-label="A~Z · G-${item.letter}-N ${item.name} 1장 안내문 보기"
+        >
+          <span class="az-guide-hex" aria-hidden="true">G</span>
+          1장 안내문 보기 <span class="az-guide-arrow" aria-hidden="true">→</span>
+        </a>
+      </article>
     `
     )
     .join("");
@@ -261,6 +274,8 @@ function renderAZGrid(filter = "all") {
 function initFilterTabs() {
   const tabs = document.querySelectorAll(".filter-tab");
   tabs.forEach((tab) => {
+    tab.setAttribute("data-track", "az:filter:" + (tab.dataset.filter || "all"));
+    tab.setAttribute("data-track-label", "A~Z 필터 · " + tab.textContent.replace(/\s+/g, " ").trim());
     tab.addEventListener("click", () => {
       tabs.forEach((t) => {
         t.classList.remove("is-active");
@@ -734,4 +749,463 @@ document.addEventListener("DOMContentLoaded", () => {
   initInquiryModal();
   initKakaoCopyButtons();
   initAmbientMusic();
+  initHeroHoneycomb2D();
+  initHeroCardTilt();
+  initDiagnosis();
 });
+
+/* ==========================================================================
+   우리 병원 맞춤 G-시리즈 4단계 진단 (대화형 스텝퍼)
+   - 상단 1→2→3→4 원형 스텝퍼 + 칩 선택 + 대화창(질문/내 선택 말풍선) + 결과 추천 카드
+   ========================================================================== */
+const DIAG_STEPS = [
+  {
+    key: "people",
+    short: "인원",
+    chipTitle: "Q1 · 병원 인원",
+    question: "안녕하세요! 우리 병원에 딱 맞는 G-시리즈를 찾아 드릴게요. 먼저 병원 인원이 어떻게 되세요?",
+    options: [
+      { value: "solo", label: "1인 원장", reply: "1인 원장이에요" },
+      { value: "small", label: "2~3인 소규모", reply: "2~3인 소규모 병원이에요" },
+      { value: "open", label: "개원 준비", reply: "개원을 준비 중이에요" },
+    ],
+  },
+  {
+    key: "need",
+    short: "덜고 싶은 일",
+    chipTitle: "Q2 · 가장 먼저 덜고 싶은 일",
+    question: "좋아요. 그럼 지금 가장 먼저 덜고 싶은 일은 무엇인가요?",
+    options: [
+      { value: "care", label: "보호자 안내·예약", reply: "보호자 안내·예약을 먼저 덜고 싶어요" },
+      { value: "clinic", label: "진료·검사 해설", reply: "진료·검사 해설 부담을 먼저 덜고 싶어요" },
+      { value: "ops", label: "원무·사입·정산", reply: "원무·사입·정산을 먼저 덜고 싶어요" },
+      { value: "edu", label: "직원 교육·자동화", reply: "직원 교육·자동화를 먼저 덜고 싶어요" },
+    ],
+  },
+  {
+    key: "style",
+    short: "진료 스타일",
+    chipTitle: "Q3 · 진료 운영 스타일",
+    question: "마지막 질문이에요! 진료는 어떤 스타일로 운영하고 계세요?",
+    options: [
+      { value: "focus", label: "주 2.5~3일 집중 진료", reply: "주 2.5~3일 집중 진료를 해요" },
+      { value: "standard", label: "일반 주 5~6일", reply: "주 5~6일 일반 진료를 해요" },
+      { value: "prevent", label: "예방검진 중심", reply: "예방검진 중심으로 운영해요" },
+    ],
+  },
+];
+
+const DIAG_STEPPER_LABELS = ["인원", "덜고 싶은 일", "진료 스타일", "맞춤 추천"];
+
+const DIAG_NEED_REASON = {
+  care: "보호자 안내·예약 응대를 줄이는 데 가장 먼저 쓸 도구",
+  clinic: "진료·검사 설명과 기록 부담을 줄이는 데 가장 먼저 쓸 도구",
+  ops: "원무·사입·정산 반복 업무를 줄이는 데 가장 먼저 쓸 도구",
+  edu: "직원 교육과 반복 업무 자동화를 시작하는 데 가장 먼저 쓸 도구",
+};
+
+const DIAG_EXTRA_RULES = [
+  { letter: "H", kw: ["문진", "내원 전", "사전", "혹", "건강"] },
+  { letter: "T", kw: ["카톡", "안내문", "400", "코멘트", "소견"] },
+  { letter: "V", kw: ["예약", "접수", "신청"] },
+  { letter: "C", kw: ["진료보드", "시술", "보드", "미용"] },
+  { letter: "D", kw: ["검사", "수치", "혈액", "해설", "장비"] },
+  { letter: "Z", kw: ["청소", "위생", "소독", "수술실"] },
+  { letter: "A", kw: ["사입", "정산", "마진", "매입"] },
+  { letter: "L", kw: ["라벨", "재고", "이름표", "발주"] },
+  { letter: "P", kw: ["자리", "마감", "일보고", "포지션"] },
+  { letter: "X", kw: ["미내원", "노쇼", "이탈", "안 온"] },
+  { letter: "M", kw: ["신규", "온보딩", "교육", "매뉴얼"] },
+  { letter: "Q", kw: ["퀴즈", "실수", "오답", "복습"] },
+  { letter: "N", kw: ["자동화", "AI", "반복", "지시문", "ai"] },
+  { letter: "R", kw: ["채용", "면접", "공고"] },
+  { letter: "S", kw: ["재구매", "판매", "엑셀"] },
+  { letter: "F", kw: ["사료", "칼로리", "급여량"] },
+  { letter: "W", kw: ["체중", "몸무게", "다이어트"] },
+  { letter: "Y", kw: ["백신", "접종", "심장사상충", "검진일"] },
+  { letter: "U", kw: ["응급", "구토", "경련", "증상"] },
+  { letter: "J", kw: ["생일", "엽서", "기념일"] },
+  { letter: "K", kw: ["복약", "처방", "약"] },
+  { letter: "G", kw: ["이용", "가이드", "오시는", "진료시간"] },
+  { letter: "O", kw: ["개원", "스토리", "철학", "보도"] },
+  { letter: "E", kw: ["참관", "투어", "강의"] },
+];
+
+function diagnosePicks(answers) {
+  const BASE = {
+    care: ["H", "T", "V", "S"],
+    clinic: ["D", "C", "T", "Z"],
+    ops: ["A", "L", "P", "X"],
+    edu: ["M", "Q", "N", "R"],
+  };
+  const boostMap = {
+    people: { solo: ["N"], small: ["P"], open: ["O"] },
+    style: { focus: ["H", "C"], standard: ["T"], prevent: ["Y"] },
+  };
+  const base = BASE[answers.need] || BASE.care;
+  const boosted = [].concat(
+    boostMap.people[answers.people] || [],
+    boostMap.style[answers.style] || []
+  );
+  const picks = [];
+  const add = (letter) => {
+    if (letter && !picks.includes(letter) && picks.length < 4) picks.push(letter);
+  };
+  base.slice(0, 2).forEach(add);
+  boosted.forEach(add);
+  base.forEach(add);
+  if (picks.length < 4) AZ_ITEMS.forEach((it) => add(it.letter));
+  return picks.slice(0, 4).map((letter) => ({
+    letter,
+    boosted: boosted.indexOf(letter) !== -1 && base.slice(0, 2).indexOf(letter) === -1,
+  }));
+}
+
+function initDiagnosis() {
+  const panel = document.getElementById("diagPanel");
+  const progress = document.getElementById("diagProgress");
+  const stage = document.getElementById("diagStage");
+  if (!panel || !progress || !stage) return;
+
+  const CAT_TEXT = { care: "보호자 케어", clinic: "진료·검사실", ops: "원무·운영" };
+  const itemByLetter = {};
+  AZ_ITEMS.forEach((it) => {
+    itemByLetter[it.letter] = it;
+  });
+
+  const state = {
+    step: 0,
+    answers: {},
+    messages: [{ role: "bot", text: DIAG_STEPS[0].question }],
+    extraDone: false,
+  };
+
+  function optLabel(key, value) {
+    const stepDef = DIAG_STEPS.find((s) => s.key === key);
+    const opt = stepDef && stepDef.options.find((o) => o.value === value);
+    return opt ? opt.label : "";
+  }
+
+  function codeHtml(letter) {
+    return (
+      '<span class="g-code g-code-sm" aria-hidden="true"><span class="g-affix">G-</span>' +
+      '<span class="g-mid">' + letter + '</span><span class="g-affix">-N</span></span>'
+    );
+  }
+
+  function recCardHtml(pick) {
+    const item = itemByLetter[pick.letter];
+    if (!item) return "";
+    const guideHref = "guides/g" + item.letter.toLowerCase() + "n.html";
+    const liveHref = PORTAL_BASE + item.slug;
+    return (
+      '<article class="diag-rec-card" data-cat="' + item.cat + '">' +
+      '<div class="diag-rec-head">' +
+      codeHtml(item.letter) +
+      '<span class="diag-rec-cat">' + CAT_TEXT[item.cat] + '</span>' +
+      (pick.boosted ? '<span class="diag-rec-boost">조건 반영</span>' : '') +
+      '</div>' +
+      '<h4 class="diag-rec-name">' + item.name + ' <span>' + item.en + '</span></h4>' +
+      '<p class="diag-rec-desc">' + item.desc + '</p>' +
+      '<div class="diag-rec-actions">' +
+      '<a class="diag-rec-btn diag-rec-guide" href="' + guideHref + '" data-track="diag:guide:' + item.letter + '" data-track-label="진단 추천 · G-' + item.letter + '-N ' + item.name + ' 1장 안내문 보기">1장 안내문 보기 →</a>' +
+      '<a class="diag-rec-btn diag-rec-live" href="' + liveHref + '" target="_blank" rel="noopener noreferrer" data-track="diag:live:' + item.letter + '" data-track-label="진단 추천 · G-' + item.letter + '-N ' + item.name + ' 실제 도구 열기">실제 도구 열기 ↗</a>' +
+      '</div>' +
+      '</article>'
+    );
+  }
+
+  function matchExtra(text) {
+    const t = text.toLowerCase();
+    const found = [];
+    DIAG_EXTRA_RULES.forEach((rule) => {
+      if (rule.kw.some((k) => t.indexOf(k.toLowerCase()) !== -1) && found.indexOf(rule.letter) === -1) {
+        found.push(rule.letter);
+      }
+    });
+    return found;
+  }
+
+  function renderStepper() {
+    const current = Math.min(state.step, 3);
+    let html = '<ol class="diag-stepper">';
+    for (let i = 0; i < 4; i++) {
+      const cls = i < current ? "is-done" : i === current ? "is-active" : "";
+      html +=
+        '<li class="diag-step ' + cls + '">' +
+        '<span class="diag-step-num">' + (i < current ? "✓" : i + 1) + '</span>' +
+        '<span class="diag-step-label">' + DIAG_STEPPER_LABELS[i] + '</span>' +
+        '</li>';
+    }
+    html += '</ol>';
+    progress.innerHTML = html;
+  }
+
+  function renderTopbar() {
+    let bar = panel.querySelector(".diag-topbar-status");
+    if (!bar) {
+      bar = document.createElement("span");
+      bar.className = "diag-topbar-status";
+      panel.insertBefore(bar, panel.firstChild);
+    }
+    const current = Math.min(state.step, 3);
+    const completed = state.step >= 3 ? 4 : state.step;
+    bar.innerHTML =
+      '<span class="diag-status-step">STEP ' + (current + 1) + ' · ' + DIAG_STEPPER_LABELS[current] + '</span>' +
+      '<span class="diag-status-count">' + completed + ' / 4</span>';
+  }
+
+  function renderChips() {
+    let chipsBar = panel.querySelector(".diag-chipbar");
+    if (!chipsBar) {
+      chipsBar = document.createElement("div");
+      chipsBar.className = "diag-chipbar";
+      stage.appendChild(chipsBar);
+    }
+    if (state.step < 3) {
+      const stepDef = DIAG_STEPS[state.step];
+      let btns = stepDef.options
+        .map((o) => {
+          const selected = state.answers[stepDef.key] === o.value;
+          return (
+            '<button type="button" class="diag-chip' + (selected ? " is-selected" : "") + '" ' +
+            'data-diag-value="' + o.value + '" aria-pressed="' + (selected ? "true" : "false") + '" ' +
+            'data-track="diag:step' + (state.step + 1) + ':' + o.value + '" ' +
+            'data-track-label="진단 ' + (state.step + 1) + '단계 · ' + o.label + '">' + o.label + '</button>'
+          );
+        })
+        .join("");
+      chipsBar.innerHTML =
+        '<span class="diag-chip-title">' + stepDef.chipTitle + '</span>' +
+        '<div class="diag-chip-list">' + btns + '</div>';
+      chipsBar.querySelectorAll(".diag-chip").forEach((btn) => {
+        btn.addEventListener("click", () => selectOption(stepDef.key, btn.dataset.diagValue));
+      });
+    } else {
+      chipsBar.innerHTML =
+        '<span class="diag-chip-title diag-chip-title-done">✓ 진단 완료 · 아래 추천 카드를 확인하세요</span>' +
+        '<div class="diag-chip-list">' +
+        '<button type="button" class="diag-chip diag-chip-restart" data-diag-restart="1" data-track="diag:restart" data-track-label="진단 · 처음부터 다시">↺ 처음부터 다시 진단</button>' +
+        '</div>';
+      const rb = chipsBar.querySelector("[data-diag-restart]");
+      if (rb) rb.addEventListener("click", restart);
+    }
+  }
+
+  function renderChat() {
+    let chat = panel.querySelector(".diag-chat");
+    if (!chat) {
+      chat = document.createElement("div");
+      chat.className = "diag-chat";
+      chat.setAttribute("role", "log");
+      chat.setAttribute("aria-live", "polite");
+      chat.setAttribute("aria-label", "G-시리즈 맞춤 진단 대화");
+      const chipsBar = panel.querySelector(".diag-chipbar");
+      chipsBar.insertAdjacentElement("afterend", chat);
+      if (stage && chat.parentElement !== stage) stage.appendChild(chat);
+    }
+    let html = "";
+    state.messages.forEach((m) => {
+      if (m.role === "bot") {
+        html +=
+          '<div class="diag-msg diag-msg-bot">' +
+          '<span class="diag-avatar" aria-hidden="true">G</span>' +
+          '<div class="diag-bubble">' + m.text + '</div>' +
+          '</div>';
+      } else if (m.role === "user") {
+        html +=
+          '<div class="diag-msg diag-msg-user">' +
+          '<div class="diag-bubble diag-bubble-user">' + m.text + '</div>' +
+          '</div>';
+      } else if (m.role === "result") {
+        const summary =
+          '<div class="diag-result-summary">' +
+          '<span class="diag-summary-chip">' + optLabel("people", state.answers.people) + '</span>' +
+          '<span class="diag-summary-chip">' + optLabel("need", state.answers.need) + '</span>' +
+          '<span class="diag-summary-chip">' + optLabel("style", state.answers.style) + '</span>' +
+          '</div>';
+        html +=
+          '<div class="diag-msg diag-msg-bot diag-msg-result">' +
+          '<span class="diag-avatar" aria-hidden="true">G</span>' +
+          '<div class="diag-bubble diag-bubble-result">' +
+          '<p class="diag-result-lead">' + m.text + '</p>' +
+          '<p class="diag-result-reason">' + m.reason + '</p>' +
+          summary +
+          '<div class="diag-result-grid">' + m.picks.map(recCardHtml).join("") + '</div>' +
+          '</div>' +
+          '</div>';
+      } else if (m.role === "extra") {
+        html +=
+          '<div class="diag-msg diag-msg-bot diag-msg-result">' +
+          '<span class="diag-avatar" aria-hidden="true">G</span>' +
+          '<div class="diag-bubble diag-bubble-result diag-bubble-extra">' +
+          '<div class="diag-result-grid">' + m.html + '</div>' +
+          '</div>' +
+          '</div>';
+      }
+    });
+    chat.innerHTML = html;
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function renderExtraForm() {
+    let form = panel.querySelector(".diag-extra-form");
+    if (state.step < 3) {
+      if (form) form.remove();
+      return;
+    }
+    if (!form) {
+      form = document.createElement("form");
+      form.className = "diag-extra-form";
+      const chat = panel.querySelector(".diag-chat");
+      if (chat) chat.insertAdjacentElement("afterend", form);
+      else stage.appendChild(form);
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = form.querySelector("input");
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = "";
+        submitExtra(text);
+      });
+    }
+    if (!form.querySelector("input")) {
+      form.innerHTML =
+        '<label class="sr-only" for="diagExtraInput">더 덜고 싶은 일 직접 입력</label>' +
+        '<input id="diagExtraInput" type="text" maxlength="80" autocomplete="off" ' +
+        'placeholder="더 덜고 싶은 일을 한 줄로 적어 주세요 (예: 카톡 안내가 제일 힘들어요)" />' +
+        '<button type="submit" class="btn btn-mint" data-track="diag:extra-submit" data-track-label="진단 · 고민 직접 입력 반영">고민 반영</button>';
+    }
+  }
+
+  function render() {
+    renderTopbar();
+    renderStepper();
+    renderChips();
+    renderChat();
+    renderExtraForm();
+  }
+
+  function selectOption(key, value) {
+    if (state.step >= 3) return;
+    const stepDef = DIAG_STEPS[state.step];
+    if (!stepDef || stepDef.key !== key) return;
+    const opt = stepDef.options.find((o) => o.value === value);
+    if (!opt) return;
+    state.answers[key] = value;
+    state.messages.push({ role: "user", text: opt.reply });
+
+    if (state.step < 2) {
+      state.step += 1;
+      const next = DIAG_STEPS[state.step];
+      state.messages.push({ role: "bot", text: next.question });
+    } else {
+      // 3단계 선택 완료 → 결과
+      state.step = 3;
+      const picks = diagnosePicks(state.answers);
+      const lead =
+        "조건을 모두 확인했어요! " + optLabel("people", state.answers.people) + " · " +
+        optLabel("need", state.answers.need) + " · " + optLabel("style", state.answers.style) +
+        " 조건에 맞는 G-시리즈 핵심 " + picks.length + "종을 골랐습니다.";
+      state.messages.push({
+        role: "result",
+        text: lead,
+        reason: DIAG_NEED_REASON[state.answers.need] || "",
+        picks,
+      });
+    }
+    render();
+  }
+
+  function submitExtra(text) {
+    const prevResult = state.messages.find((m) => m.role === "result");
+    const already = prevResult ? prevResult.picks.map((p) => p.letter) : [];
+    const matches = matchExtra(text).filter((l) => already.indexOf(l) === -1).slice(0, 2);
+    state.messages.push({ role: "user", text: text });
+    if (matches.length) {
+      const names = matches.map((l) => itemByLetter[l].name).join(", ");
+      state.messages.push({
+        role: "bot",
+        text:
+          "적어 주신 고민에 맞는 도구도 함께 추천해 드려요: <strong>" + names + "</strong>. " +
+          "아래 카드에서 1장 안내문이나 실제 도구를 바로 열어 보세요.",
+      });
+      const gridHtml = matches.map((l) => recCardHtml({ letter: l, boosted: true })).join("");
+      state.messages.push({ role: "extra", html: gridHtml });
+      // extra 메시지를 result 형태로 렌더링하기 위해 renderChat에서 처리
+    } else {
+      state.messages.push({
+        role: "bot",
+        text:
+          '앗, 그 고민은 아직 자동 매칭이 어려워요. <a class="diag-inline-link" href="#az-directory">A~Z 26종 전체 목록</a>에서 이름·설명으로 바로 찾아보실 수 있습니다.',
+      });
+    }
+    render();
+  }
+
+  function restart() {
+    state.step = 0;
+    state.answers = {};
+    state.messages = [{ role: "bot", text: DIAG_STEPS[0].question }];
+    render();
+  }
+
+  render();
+}
+
+/* ==========================================================================
+   히어로 3D 벌집 그물망
+   - WebGL(Three.js + assets/honeycomb-net.glb)이 먼저 뜨고,
+     실패하거나 미지원이면 2D Canvas 벌집(honeycomb.js)이 그대로 배경을 맡는다.
+   ========================================================================== */
+function initHeroHoneycomb2D() {
+  const canvas = document.getElementById("hero-3d-net");
+  const webglCanvas = document.getElementById("hero-3d-webgl");
+  const hero = document.querySelector(".hero");
+  if (!canvas || !hero || !window.HoneycombNet2D) return;
+
+  const start2D = () => {
+    if (canvas._honeycombCtrl) return;
+    canvas.style.display = "";
+    canvas._honeycombCtrl = window.HoneycombNet2D.create(canvas, {
+      density: 3,
+      interactionEl: hero,
+    });
+  };
+
+  start2D();
+
+  window.addEventListener("hero3d:ready", () => {
+    // WebGL 3D가 준비되면 2D 폴백은 잠시 숨겨 자원을 아낀다
+    if (canvas._honeycombCtrl) {
+      canvas._honeycombCtrl.destroy();
+      canvas._honeycombCtrl = null;
+    }
+    canvas.style.display = "none";
+    if (webglCanvas) webglCanvas.hidden = false;
+  });
+
+  window.addEventListener("hero3d:failed", () => {
+    if (webglCanvas) webglCanvas.hidden = true;
+    start2D();
+    if (canvas._honeycombCtrl) canvas._honeycombCtrl.redraw();
+  });
+}
+
+function initHeroCardTilt() {
+  const card = document.querySelector(".net-card");
+  const wrap = document.querySelector(".hero-visual");
+  if (!card || !wrap) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia && window.matchMedia("(hover: none)").matches) return;
+
+  wrap.addEventListener("pointermove", (e) => {
+    const r = wrap.getBoundingClientRect();
+    const px = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+    const py = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+    card.style.transform = `rotateY(${(px * 7).toFixed(2)}deg) rotateX(${(-py * 6).toFixed(2)}deg)`;
+  });
+  wrap.addEventListener("pointerleave", () => {
+    card.style.transform = "";
+  });
+}
