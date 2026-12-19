@@ -17,3 +17,10 @@
 - 26개 입체 육각형 셀(보호자 케어 13 · 진료/검사 4 · 원무/운영 9) + 이웃 셀 연결 기둥 + 골드 노드 + 가운데 `G` 코어(발광 민트·골드 레터링·글래스 셸)
 - 8 meshes · 7 PBR materials · 약 2,900 triangles · 142KB
 - 생성 스크립트: `_honeycomb_build/build_honeycomb_glb.py` (numpy + struct, 외부 의존성 없음)
+
+## assets/og-gseries.png — 카톡 공유 썸네일 (Open Graph 이미지)
+
+`index.html`과 `guides/*.html` 29개 페이지의 `<meta property="og:image">`가 공통으로 쓰는 1200×630 PNG 카드입니다.
+- 3D 벌집 그물망(`honeycomb-net.glb`) 히어로를 네이비 배경에서 Playwright로 캡처해 합성했습니다.
+- 문구: “굿모닝펫동물병원 / G-시리즈 A~Z / 그물망 28종 연결 도구 / GHN · G-30-N · G-SOS-N · G-CARE 30 / 1~2인 동물병원 실전 AI·자동화 그물망 28종”.
+- 문구·배치를 바꿀 때는 1200×630 크기, 좌우 84px·상하 50~58px 안전여백을 지켜 교체하고, `index.html`·`guides/*.html`의 `og:image:width/height`(1200/630)를 함께 맞춥니다.
