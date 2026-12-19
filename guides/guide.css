@@ -816,3 +816,20 @@ body.cat-clinic .g-step-num {
   opacity: 1;
   color: var(--mint-700);
 }
+
+/* ==========================================================================
+   특화 시리즈 (G-30-N · G-SOS-N · G-CARE 30)
+   ========================================================================== */
+.g-code-badge .g-code-letter.is-wide {
+  width: auto;
+  min-width: 44px;
+  padding: 0 9px;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+
+.g-axis-pill.g-hot-pill {
+  background: #fff4e5;
+  border-color: #f3c48c;
+  color: #9a4a0c;
+}

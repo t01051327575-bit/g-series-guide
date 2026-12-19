@@ -1,6 +1,7 @@
 /* ==========================================================================
-   분당 굿모닝펫동물병원 「G-시리즈 A~Z 그물망」 인터랙션 & A~Z 26종 데이터
-   보호자용 13종 · 진료/검사 4종 · 원무/운영 9종 = 총 26종
+   분당 굿모닝펫동물병원 「G-시리즈 A~Z 그물망」 인터랙션 & A~Z 26종 + 특화 2종 데이터
+   보호자 케어 13종 · 진료/검사 4종 · 원무/운영 9종 = A~Z 26종
+   + 최근 핵심 특화 2종 (G-30-N 하루 투약·보조제 시간표 · G-SOS-N 아이가 안 좋을 때 바로 올리기)
    ========================================================================== */
 
 const PORTAL_BASE = "https://t01051327575-bit.github.io/petmate-guide/";
@@ -35,6 +36,7 @@ const AZ_ITEMS = [
     cat: "clinic",
     slug: "gcn.html",
     desc: "예약·내원·미내원·검사대기와 시술 +/- 진행 여부를 한 화면에 공유하는 진료보드",
+    hot: true,
   },
   {
     letter: "D",
@@ -74,7 +76,8 @@ const AZ_ITEMS = [
     name: "건강관리표",
     cat: "care",
     slug: "ghn.html",
-    desc: "내원 전 8가지 상태(식욕·음수·배변 등)와 혹 위치를 미리 받는 사전 문진표",
+    desc: "아이 이름으로 열면 구매내역·검사결과 PDF·원장님 코멘트·혹 기록이 함께 열리는 내원 전 통합 건강관리표",
+    hot: true,
   },
   {
     letter: "I",
@@ -220,6 +223,28 @@ const AZ_ITEMS = [
     slug: "gzn.html",
     desc: "수술실·장비 18항목을 날짜별로 점검하고 위생 마감 보고까지 남기는 제로청소 도구",
   },
+  {
+    letter: "30",
+    en: "Daily",
+    name: "하루 투약·보조제 시간표",
+    cat: "care",
+    slug: "g30n.html",
+    desc: "아이가 먹는 약과 영양제를 오전·오후로 나눠 한눈에 보고, 먹일 때마다 누가 몇 시에 먹였는지 체크해 가족끼리 중복 급여를 막아줍니다.",
+    track: "G30N",
+    special: true,
+    hot: true,
+  },
+  {
+    letter: "SOS",
+    en: "SOS",
+    name: "아이가 안 좋을 때 바로 올리기",
+    cat: "care",
+    slug: "gsosn.html",
+    desc: "상태 사진·영상과 4가지 문진(상태 사진·영상 / 먹는 것 / 약·최근 변화 / 배변·증상)을 보호자가 링크에서 바로 올리면 병원 드라이브·시트로 접수됩니다.",
+    track: "GSOSN",
+    special: true,
+    hot: true,
+  },
 ];
 
 function renderAZGrid(filter = "all") {
@@ -230,23 +255,36 @@ function renderAZGrid(filter = "all") {
     filter === "all" ? AZ_ITEMS : AZ_ITEMS.filter((item) => item.cat === filter);
 
   grid.innerHTML = filtered
-    .map(
-      (item) => `
-      <article class="az-card" data-cat="${item.cat}">
+    .map((item) => {
+      const track = item.track || item.letter;
+      const wideClass = item.letter.length > 1 ? " is-wide" : "";
+      const badgeHtml = item.special
+        ? '<span class="az-hot-badge">🔥 특화 · 최근 핵심</span>'
+        : item.hot
+        ? '<span class="az-hot-badge">🔥 최근 핵심</span>'
+        : "";
+      const catBadgeHtml = item.special
+        ? ""
+        : `<span class="az-cat-badge">${CATEGORY_LABELS[item.cat]}</span>`;
+      return `
+      <article class="az-card${item.special ? " az-card-special" : ""}" data-cat="${item.cat}">
         <a
           class="az-card-link"
           href="${PORTAL_BASE}${item.slug}"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="G-${item.letter}-N ${item.name} (${CATEGORY_LABELS[item.cat]}) 실제 도구 새 창에서 체험하기"
-          data-track="az:live:${item.letter}"
+          data-track="az:live:${track}"
           data-track-label="A~Z · G-${item.letter}-N ${item.name} 실제 도구 열기"
         >
           <div class="az-card-top">
             <span class="az-code" aria-hidden="true">
-              <span class="az-code-affix">G-</span><span class="az-code-letter">${item.letter}</span><span class="az-code-affix">-N</span>
+              <span class="az-code-affix">G-</span><span class="az-code-letter${wideClass}">${item.letter}</span><span class="az-code-affix">-N</span>
             </span>
-            <span class="az-cat-badge">${CATEGORY_LABELS[item.cat]}</span>
+            <span class="az-badge-row">
+              ${badgeHtml}
+              ${catBadgeHtml}
+            </span>
           </div>
           <div class="az-title-row">
             <h3 class="az-name">${item.name}</h3>
@@ -259,15 +297,15 @@ function renderAZGrid(filter = "all") {
           class="az-guide-link"
           href="guides/g${item.letter.toLowerCase()}n.html"
           aria-label="G-${item.letter}-N ${item.name} 1장 안내문 보기"
-          data-track="az:guide:${item.letter}"
+          data-track="az:guide:${track}"
           data-track-label="A~Z · G-${item.letter}-N ${item.name} 1장 안내문 보기"
         >
           <span class="az-guide-hex" aria-hidden="true">G</span>
           1장 안내문 보기 <span class="az-guide-arrow" aria-hidden="true">→</span>
         </a>
       </article>
-    `
-    )
+    `;
+    })
     .join("");
 }
 
@@ -805,6 +843,8 @@ const DIAG_NEED_REASON = {
 };
 
 const DIAG_EXTRA_RULES = [
+  { letter: "30", kw: ["투약", "약 시간", "약시간", "영양제", "보조제", "시간표", "복약 체크", "중복 급여", "중복급여", "먹였", "보호자 안내", "보호자안내"] },
+  { letter: "SOS", kw: ["응급", "안 좋을", "안좋", "아플", "사진", "영상", "sos", "보호자 안내", "보호자안내"] },
   { letter: "H", kw: ["문진", "내원 전", "사전", "혹", "건강"] },
   { letter: "T", kw: ["카톡", "안내문", "400", "코멘트", "소견"] },
   { letter: "V", kw: ["예약", "접수", "신청"] },
@@ -843,8 +883,10 @@ function diagnosePicks(answers) {
     style: { focus: ["H", "C"], standard: ["T"], prevent: ["Y"] },
   };
   const base = BASE[answers.need] || BASE.care;
+  const needBoost = answers.need === "care" ? ["30"] : [];
   const boosted = [].concat(
     boostMap.people[answers.people] || [],
+    needBoost,
     boostMap.style[answers.style] || []
   );
   const picks = [];
@@ -896,6 +938,7 @@ function initDiagnosis() {
   function recCardHtml(pick) {
     const item = itemByLetter[pick.letter];
     if (!item) return "";
+    const track = item.track || item.letter;
     const guideHref = "guides/g" + item.letter.toLowerCase() + "n.html";
     const liveHref = PORTAL_BASE + item.slug;
     return (
@@ -908,8 +951,8 @@ function initDiagnosis() {
       '<h4 class="diag-rec-name">' + item.name + ' <span>' + item.en + '</span></h4>' +
       '<p class="diag-rec-desc">' + item.desc + '</p>' +
       '<div class="diag-rec-actions">' +
-      '<a class="diag-rec-btn diag-rec-guide" href="' + guideHref + '" data-track="diag:guide:' + item.letter + '" data-track-label="진단 추천 · G-' + item.letter + '-N ' + item.name + ' 1장 안내문 보기">1장 안내문 보기 →</a>' +
-      '<a class="diag-rec-btn diag-rec-live" href="' + liveHref + '" target="_blank" rel="noopener noreferrer" data-track="diag:live:' + item.letter + '" data-track-label="진단 추천 · G-' + item.letter + '-N ' + item.name + ' 실제 도구 열기">실제 도구 열기 ↗</a>' +
+      '<a class="diag-rec-btn diag-rec-guide" href="' + guideHref + '" data-track="diag:guide:' + track + '" data-track-label="진단 추천 · G-' + item.letter + '-N ' + item.name + ' 1장 안내문 보기">1장 안내문 보기 →</a>' +
+      '<a class="diag-rec-btn diag-rec-live" href="' + liveHref + '" target="_blank" rel="noopener noreferrer" data-track="diag:live:' + track + '" data-track-label="진단 추천 · G-' + item.letter + '-N ' + item.name + ' 실제 도구 열기">실제 도구 열기 ↗</a>' +
       '</div>' +
       '</article>'
     );
@@ -1137,7 +1180,7 @@ function initDiagnosis() {
       state.messages.push({
         role: "bot",
         text:
-          '앗, 그 고민은 아직 자동 매칭이 어려워요. <a class="diag-inline-link" href="#az-directory">A~Z 26종 전체 목록</a>에서 이름·설명으로 바로 찾아보실 수 있습니다.',
+          '앗, 그 고민은 아직 자동 매칭이 어려워요. <a class="diag-inline-link" href="#az-directory">전체 28종 목록</a>에서 이름·설명으로 바로 찾아보실 수 있습니다.',
       });
     }
     render();
