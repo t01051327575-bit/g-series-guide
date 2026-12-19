@@ -25,8 +25,15 @@
 - 문구: “굿모닝펫동물병원 / G-시리즈 A~Z / 그물망 28종 연결 도구 / GHN · G-30-N · G-SOS-N · G-CARE 30 / 1~2인 동물병원 실전 AI·자동화 그물망 28종”.
 - 문구·배치를 바꿀 때는 1200×630 크기, 좌우 84px·상하 50~58px 안전여백을 지켜 교체하고, `index.html`·`guides/*.html`의 `og:image:width/height`(1200/630)를 함께 맞춥니다.
 
-## assets/favicon-sun.svg — 따뜻한 해 ☀️ 파비콘
+## assets/favicon-hex-g.svg — 육각 벌집 G 파비콘 (현재 적용)
 
 `index.html`과 `guides/*.html` 29개 페이지의 `<link rel="icon" type="image/svg+xml">`가 쓰는 SVG 파비콘입니다.
-- 네이비 둥근 네모 위에 주황·골드 그라데이션 해(8줄기 햇살 + 해 코어)를 얹어, 16×16 브라우저 탭에서도 색과 모양이 또렷합니다.
+- 네이비 둥근 네모(`#162A45`) 위에 민트(`#4FD1C5`)→골드(`#F6C453`) 그라데이션 육각형 테두리 + 흰색→골드 `G` 글자를 얹었습니다. 16×16 탭에서도 테두리와 `G`가 또렷하도록 굵은 스트로크(테두리 6, G 5.8)를 썼습니다.
+- 생성·미리보기 스크립트: `_honeycomb_build/favicon/make_favicon.py` · `render_favicon.py` (16·32·64·512px 렌더).
+- ※ 그라데이션은 `gradientUnits="userSpaceOnUse"`로 지정해야 줄기·글자색이 사라지지 않습니다.
+
+## assets/favicon-sun.svg — 따뜻한 해 ☀️ 파비콘 (이전 버전 보관)
+
+예전에 쓰던 파비콘입니다. 지금은 어느 페이지에서도 링크하지 않고, 디자인 비교용으로 파일만 남겨 둡니다.
+- 네이비 둥근 네모 위에 주황·골드 그라데이션 해(8줄기 햇살 + 해 코어)를 얹은 디자인.
 - ※ 햇살 줄기에 그라데이션을 쓸 때는 `gradientUnits="userSpaceOnUse"`를 꼭 지정해야 가로·세로 줄기가 사라지지 않습니다.

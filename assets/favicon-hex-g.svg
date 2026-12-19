@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="G-시리즈 육각 벌집 G">
+  <defs>
+    <linearGradient id="hex" gradientUnits="userSpaceOnUse" x1="11" y1="8" x2="53" y2="56">
+      <stop offset="0%" stop-color="#4FD1C5" />
+      <stop offset="52%" stop-color="#8FE3BF" />
+      <stop offset="100%" stop-color="#F6C453" />
+    </linearGradient>
+    <linearGradient id="gLetter" gradientUnits="userSpaceOnUse" x1="32" y1="21" x2="32" y2="43">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#FFF4D6" />
+      <stop offset="100%" stop-color="#F6C453" />
+    </linearGradient>
+    <linearGradient id="tile" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64">
+      <stop offset="0%" stop-color="#1B3352" />
+      <stop offset="100%" stop-color="#12233C" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#162A45" />
+  <rect width="64" height="64" rx="15" fill="url(#tile)" opacity="0.85" />
+  <polygon points="32.00,8.00 52.78,20.00 52.78,44.00 32.00,56.00 11.22,44.00 11.22,20.00" fill="none" stroke="url(#hex)" stroke-width="6.00" stroke-linejoin="round" />
+  <path d="M 37.94 22.50 A 11.20 11.20 0 1 0 43.20 32.00 H 33.20" fill="none" stroke="url(#gLetter)" stroke-width="5.80" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
