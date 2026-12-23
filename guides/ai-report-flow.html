@@ -47,6 +47,10 @@
     .ai-figure img { display: block; width: 100%; max-width: 760px; margin: 0 auto; border-radius: var(--radius-md); border: 1px solid var(--border-warm); box-shadow: var(--shadow-sm); }
     .ai-figure figcaption { margin-top: 10px; text-align: center; color: var(--ink-muted); font-size: 0.88rem; font-weight: 600; }
     .ai-sub { margin: 0 0 12px; color: var(--ink-body); font-size: 1rem; line-height: 1.7; max-width: 72ch; }
+    .g-builder-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; margin-top: 18px; padding: 14px 24px; border-radius: 14px; background: linear-gradient(95deg, #0FA1B5 0%, #0A7E90 100%); color: #ffffff; font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; box-shadow: 0 10px 24px rgba(15, 161, 181, 0.28); transition: transform 0.16s ease, box-shadow 0.16s ease; }
+    .g-builder-cta:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(15, 161, 181, 0.36); }
+    .g-btn-builder { background: linear-gradient(95deg, #0FA1B5 0%, #0A7E90 100%); color: #ffffff; box-shadow: 0 8px 20px rgba(15, 161, 181, 0.26); }
+    .g-btn-builder:hover { background: linear-gradient(95deg, #0C8FA2 0%, #08697A 100%); }
     @media (max-width: 720px) { .ai-prep3 { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -87,6 +91,7 @@
           <span class="g-fact">약 30쪽 표준 양식 · GHN 연결</span>
           <span class="g-fact">다른 동물병원에서도 바로 쓰는 범용 5단계</span>
         </div>
+        <a class="g-builder-cta" href="ai-report-builder.html" data-track="guide:builder:top" data-track-label="1장 안내 상단 · 직접 파일 올려서 써보기 (모바일·PC)">📄 직접 파일 올려서 써보기 (모바일·PC)</a>
       </div>
     </section>
 
@@ -173,6 +178,7 @@
     </div>
 
     <section class="g-actions" aria-label="도구 열기 및 이동">
+      <a class="g-btn g-btn-builder" href="ai-report-builder.html" data-track="guide:builder:bottom" data-track-label="1장 안내 하단 · 직접 파일 올려서 써보기 (모바일·PC)">📄 직접 파일 올려서 써보기 (모바일·PC)</a>
       <a class="g-btn g-btn-primary" href="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/ai-report-flow/" target="_blank" rel="noopener noreferrer" data-track="guide:live:AIREPORT" data-track-label="1장 안내 · AI 검진보고서 5단계 웹 슬라이드 8장 열기">웹 슬라이드 8장 보기 <span aria-hidden="true">↗</span></a>
       <a class="g-btn g-btn-ghost" href="../index.html" data-track="guide:back-cta" data-track-label="1장 안내 · 전체 그물망으로 돌아가기">G-시리즈 전체 그물망으로 돌아가기</a>
     </section>
