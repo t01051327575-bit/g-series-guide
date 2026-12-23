@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon-hex-g.svg" />
+  <title>AI 검진보고서 제작 5단계 1장 안내 | 굿모닝펫동물병원 G-시리즈 활용 가이드</title>
+  <meta name="description" content="AI가 굿모닝펫 건강검진 보고서를 만드는 실제 5단계 1장 안내 — ① 원본 자료 모으기 ② 사실 대조 &amp; 개인정보 가림 ③ 표준 양식 자동 조립(약 30쪽) ④ 사람처럼 '눈으로 + 규칙으로' 검수 ⑤ 검토 후 보호자님께 연결(GHN · G-30-N) · 다른 동물병원에서도 바로 쓰는 법." />
+  <link rel="canonical" href="https://t01051327575-bit.github.io/g-series-guide/guides/ai-report-flow.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="굿모닝펫동물병원 G-시리즈 A~Z 그물망" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="AI 검진보고서 제작 5단계 — 원본에서 보호자 폰까지 | G-시리즈 활용 가이드" />
+  <meta property="og:description" content="원본 PDF → 약 30쪽 표준 보고서 → GHN 연결 · 지어내기 0건, 사람처럼 '눈으로 + 규칙으로' 검수 · 다른 동물병원에서도 바로 쓰는 법." />
+  <meta property="og:url" content="https://t01051327575-bit.github.io/g-series-guide/guides/ai-report-flow.html" />
+  <meta property="og:image" content="https://t01051327575-bit.github.io/g-series-guide/assets/og-ai-report-flow.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AI가 건강검진 보고서를 만드는 5단계 — 굿모닝펫동물병원 G-시리즈 활용 가이드" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI 검진보고서 제작 5단계 — 원본에서 보호자 폰까지 | G-시리즈 활용 가이드" />
+  <meta name="twitter:description" content="원본 PDF → 약 30쪽 표준 보고서 → GHN 연결 · 지어내기 0건, 사람처럼 '눈으로 + 규칙으로' 검수 · 다른 동물병원에서도 바로 쓰는 법." />
+  <meta name="twitter:image" content="https://t01051327575-bit.github.io/g-series-guide/assets/og-ai-report-flow.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <link rel="stylesheet" href="guide.css" />
+  <style>
+    .g-steps5 { grid-template-columns: 1fr; gap: 10px; }
+    .g-steps5 li { padding: 15px 17px; }
+    .g-steps5 .g-step-num { width: 34px; height: 34px; font-size: 1rem; }
+    .g-steps5 strong { font-size: 1.08rem; }
+    .g-steps5 p { font-size: 0.96rem; }
+    .g-steps5 .flowline { display: block; margin-top: 5px; color: var(--mint-700); font-weight: 700; font-size: 0.9rem; line-height: 1.55; }
+    .ai-prep3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
+    .ai-prep3 div { background: var(--bg-ivory); border: 1px solid var(--border-warm); border-radius: var(--radius-md); padding: 15px 16px; }
+    .ai-prep3 b { display: flex; align-items: center; gap: 8px; color: var(--navy-900); font-size: 1rem; font-weight: 800; }
+    .ai-prep3 b i { font-style: normal; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px; background: var(--mint-100); border: 1px solid var(--mint-200); color: var(--mint-700); font-weight: 900; font-size: 0.9rem; }
+    .ai-prep3 span { display: block; margin-top: 6px; color: var(--ink-body); font-size: 0.92rem; line-height: 1.55; }
+    .ai-check { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .ai-check li { display: flex; gap: 11px; align-items: flex-start; padding: 12px 15px; border-radius: var(--radius-md); background: var(--bg-ivory); border: 1px solid var(--border-warm); color: var(--ink-body); font-size: 0.98rem; line-height: 1.55; }
+    .ai-check .box { flex: 0 0 20px; width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--mint-600); margin-top: 2px; }
+    .ai-check b { color: var(--navy-900); font-weight: 800; }
+    .ai-figure { margin: 4px 0 0; }
+    .ai-figure img { display: block; width: 100%; max-width: 760px; margin: 0 auto; border-radius: var(--radius-md); border: 1px solid var(--border-warm); box-shadow: var(--shadow-sm); }
+    .ai-figure figcaption { margin-top: 10px; text-align: center; color: var(--ink-muted); font-size: 0.88rem; font-weight: 600; }
+    .ai-sub { margin: 0 0 12px; color: var(--ink-body); font-size: 1rem; line-height: 1.7; max-width: 72ch; }
+    @media (max-width: 720px) { .ai-prep3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="guide-page cat-care">
+  <a class="skip-link" href="#g-main-content" style="position:absolute;left:-9999px;top:0;background:#162a45;color:#fff;padding:12px 18px;z-index:999;font-weight:700;">본문으로 바로가기</a>
+
+  <header class="g-header">
+    <div class="g-header-inner">
+      <a class="g-brand" href="../index.html" aria-label="굿모닝펫동물병원 G-시리즈 A~Z 그물망 홈">
+        <span class="g-brand-mark" aria-hidden="true">G</span>
+        <span class="g-brand-text">
+          <strong>굿모닝펫동물병원</strong>
+          <small>G-시리즈 활용 가이드 · 1장 안내</small>
+        </span>
+      </a>
+      <a class="g-back-link" href="../index.html" data-track="guide:back-top" data-track-label="가이드 상단 · 전체 그물망으로 돌아가기">← 전체 그물망으로 돌아가기</a>
+    </div>
+  </header>
+
+  <main id="g-main-content">
+    <section class="g-hero" aria-labelledby="g-title">
+      <div class="g-hero-stage" aria-hidden="true">
+        <canvas id="guide-3d-net"></canvas>
+      </div>
+      <div class="g-hero-inner">
+        <div class="g-code-row">
+          <span class="g-code-badge" aria-label="AI 검진보고서 5단계">
+            <span class="g-code-affix">STEP</span><span class="g-code-letter is-wide">5</span>
+          </span>
+          <span class="g-axis-pill">G-시리즈 활용 가이드</span>
+          <span class="g-index-pill">AI 검진보고서</span>
+          <span class="g-axis-pill g-hot-pill">🆕 2026. 12. 23</span>
+        </div>
+        <h1 id="g-title" class="g-title">AI 건강검진 보고서 제작 5단계 <span class="g-title-en">AI Report Flow</span></h1>
+        <p class="g-summary">검사결과 PDF 원본과 원장님 진료 코멘트, 검사·수술 사진을 모아 약 30쪽의 표준 보고서로 조립하고 — 사람처럼 '눈으로 + 규칙으로' 검수한 뒤 — 보호자님의 폰까지 연결합니다.</p>
+        <div class="g-hero-facts">
+          <span class="g-fact"><strong>지어내기 0건</strong>· 수치는 PDF에서만, 소견은 코멘트에서만</span>
+          <span class="g-fact">약 30쪽 표준 양식 · GHN 연결</span>
+          <span class="g-fact">다른 동물병원에서도 바로 쓰는 범용 5단계</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="g-main">
+      <section class="g-card g-card-when" aria-labelledby="g-when-title">
+        <span class="g-card-step">01</span>
+        <h2 id="g-when-title">언제·왜 쓰나요?</h2>
+        <p>검진 결과지를 받아 들고도 어디부터 읽어야 할지 막막한 보호자님이 많습니다. 원본 결과지와 원장님 코멘트, 검사·수술 사진을 한 곳에 모아 <strong>표준 순서의 보고서</strong>로 엮으면, 보호자님이 결과를 이해하고 집에서 무엇을 해야 하는지까지 한 번에 보실 수 있습니다. 상담 뒤에도 다시 꺼내 볼 수 있게 보호자님의 폰으로 연결하는 것이 목표입니다.</p>
+      </section>
+
+      <section class="g-card g-card-how" aria-labelledby="g-how-title">
+        <span class="g-card-step">02</span>
+        <h2 id="g-how-title">어떻게 돌아가나요? — 5단계</h2>
+        <ol class="g-steps g-steps5">
+          <li>
+            <span class="g-step-num" aria-hidden="true">1</span>
+            <div><strong>1단계 · 원본 자료 모으기</strong><p>검사결과 PDF 원본 + 원장님 진료 코멘트 + 검사·수술 사진을 한 곳에 모읍니다.</p></div>
+          </li>
+          <li>
+            <span class="g-step-num" aria-hidden="true">2</span>
+            <div><strong>2단계 · 사실 대조 &amp; 개인정보 가림</strong><p>수치는 원본 PDF에서만, 소견은 원장님 코멘트에서만 가져옵니다(창작 0건). 원본 1쪽의 보호자 주소·연락처·고객번호는 자동 가림 처리합니다.</p></div>
+          </li>
+          <li>
+            <span class="g-step-num" aria-hidden="true">3</span>
+            <div><strong>3단계 · 표준 양식 자동 조립 (약 30쪽)</strong><p>열 가지 칸을 표준 순서대로 조립합니다.</p><span class="flowline">표지 → 요약 → 쉬운 말 해설 → 수치표 → 원장님 편지 → 집에서의 관리 → 후속케어(FMT·줄기세포·GFN·펫메이트 홈케어 카드뉴스 연결) → 30일 체크표 QR → 원본 부록 → THANK YOU</span></div>
+          </li>
+          <li>
+            <span class="g-step-num" aria-hidden="true">4</span>
+            <div><strong>4단계 · 사람처럼 '눈으로 + 규칙으로' 검수</strong><p>금지어 0건 · 글자 넘침/겹침 0건 · QR 실측 디코드를 확인하고, 완성본 주요 페이지를 이미지(PNG)로 렌더링해 직접 눈으로 열람합니다.</p></div>
+          </li>
+          <li>
+            <span class="g-step-num" aria-hidden="true">5</span>
+            <div><strong>5단계 · 검토 후 보호자님께 연결 (GHN · G-30-N)</strong><p>검토 폴더 확인이 끝나면 GHN 통합 건강관리표에 연결 — 보호자님이 폰으로 언제든 열어 보실 수 있습니다.</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="g-card g-card-effect" aria-labelledby="g-effect-title">
+        <span class="g-card-step">03</span>
+        <h2 id="g-effect-title">기대 효과 &amp; 비용</h2>
+        <ul class="g-effect-list">
+          <li>지어내기 0건 — 수치는 원본 PDF, 소견은 원장님 코멘트에서만</li>
+          <li>개인정보 가림 — 원본 1쪽 주소·연락처·고객번호 자동 가림</li>
+          <li>눈 + 규칙 이중 검수 — 금지어·넘침·겹침 0건, QR 실측, PNG 열람</li>
+          <li>약 30쪽 표준 양식 · 보호자 폰에서 언제든 열람 (GHN · G-30-N)</li>
+        </ul>
+        <div class="g-cost-box">
+          <span class="g-cost-badge">추가 비용 0원</span>
+          <p>별도 서버·유료 구독 없이 지금 쓰는 환경 그대로 시작합니다.</p>
+        </div>
+        <div class="g-tip-box">
+          <strong>1~2인 병원 실전 포인트</strong>
+          <p>보고서의 모든 숫자와 소견은 따라가면 원본 PDF와 원장님 코멘트에 닿습니다. “표에 없는 수치, 코멘트에 없는 소견은 쓰지 않는다” — 이 한 줄이 보고서의 신뢰를 지킵니다.</p>
+        </div>
+      </section>
+
+      <section class="g-card" aria-labelledby="g-share-title">
+        <span class="g-card-step">04</span>
+        <h2 id="g-share-title">다른 동물병원에서도 바로 쓰는 법</h2>
+        <p class="ai-sub">우리 병원 고유 명칭 없이도 그대로 쓸 수 있는 범용 5단계입니다. 준비물은 딱 세 가지입니다.</p>
+        <div class="ai-prep3">
+          <div><b><i>①</i>원본 PDF 폴더</b><span>검사결과 PDF 원본을 아이·날짜 규칙으로 한 폴더에</span></div>
+          <div><b><i>②</i>원장님 코멘트 시트</b><span>날짜별 소견과 해석을 적는 표</span></div>
+          <div><b><i>③</i>병원별 표준 양식 1벌</b><span>표지부터 부록까지 칸의 순서를 정한 양식</span></div>
+        </div>
+        <ul class="ai-check">
+          <li><span class="box" aria-hidden="true"></span><div><b>① 원본 PDF 폴더에 검사결과·사진을 한 곳에 모은다</b></div></li>
+          <li><span class="box" aria-hidden="true"></span><div><b>② 원장님 코멘트 시트에 날짜별 소견을 적는다</b></div></li>
+          <li><span class="box" aria-hidden="true"></span><div><b>③ 병원 표준 양식 1벌 순서대로 자동 조립한다</b><span style="display:block;margin-top:3px;font-size:.9rem;color:var(--ink-muted)">표지 → 요약 → 쉬운 말 해설 → 수치표 → 원장님 편지 → 집에서의 관리 → 후속케어 → 30일 체크표 QR → 원본 부록 → THANK YOU</span></div></li>
+          <li><span class="box" aria-hidden="true"></span><div><b>④ 금지어·넘침·QR 규칙 검수 + PNG 눈 검수</b></div></li>
+          <li><span class="box" aria-hidden="true"></span><div><b>⑤ 검토 후 병원 건강관리표에 연결해 보호자 폰으로</b></div></li>
+        </ul>
+      </section>
+
+      <section class="g-card" aria-labelledby="g-view-title">
+        <span class="g-card-step">05</span>
+        <h2 id="g-view-title">웹 슬라이드 8장 · 도식 한 장으로 보기</h2>
+        <p class="ai-sub">같은 내용을 8장 인터랙티브 웹 슬라이드와 한 장 도식으로도 볼 수 있습니다.</p>
+        <figure class="ai-figure">
+          <img src="../assets/ai-report-flow-diagram.png" alt="AI가 건강검진 보고서를 만드는 5단계 도식 — 1 원본 자료 모으기, 2 사실 대조와 개인정보 가림, 3 표준 양식 자동 조립(약 30쪽), 4 눈으로 + 규칙으로 검수, 5 검토 후 보호자님께 연결(GHN · G-30-N), 다른 동물병원에서도 바로 쓰는 법" loading="lazy" width="1200" height="1500" />
+          <figcaption>AI 건강검진 보고서 제작 5단계 도식 (1200×1500 · 카톡 전송용 고해상도 2400×3000 있음)</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <section class="g-actions" aria-label="도구 열기 및 이동">
+      <a class="g-btn g-btn-primary" href="https://t01051327575-bit.github.io/Gcn/jeju-camp-2026/ai-report-flow/" target="_blank" rel="noopener noreferrer" data-track="guide:live:AIREPORT" data-track-label="1장 안내 · AI 검진보고서 5단계 웹 슬라이드 8장 열기">웹 슬라이드 8장 보기 <span aria-hidden="true">↗</span></a>
+      <a class="g-btn g-btn-ghost" href="../index.html" data-track="guide:back-cta" data-track-label="1장 안내 · 전체 그물망으로 돌아가기">G-시리즈 전체 그물망으로 돌아가기</a>
+    </section>
+
+    <nav class="g-prevnext" aria-label="이전·다음 프로그램">
+      <a class="g-prevnext-link g-prev" href="ghn.html" data-track="guide:prev:GHN" data-track-label="1장 안내 · 이전 G-H-N 통합 건강관리표">
+        <span class="g-prevnext-dir">← 관련 안내</span>
+        <strong>G-H-N 통합 건강관리표 — 보고서가 연결되는 곳</strong>
+      </a>
+      <a class="g-prevnext-link g-next" href="gin.html" data-track="guide:next:GIN" data-track-label="1장 안내 · 다음 G-I-N 질문수첩">
+        <span class="g-prevnext-dir">관련 안내 →</span>
+        <strong>G-I-N 질문수첩 — 진료·임상 자료 정리</strong>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="g-footer">
+    <p>보호자도, 원장님도, 근무자도, 아이도 행복해지는 굿모닝펫의 G-시리즈</p>
+    <p>기획·총괄 : 굿모닝펫동물병원 유희진 진심경영멘토 · G-시리즈 활용 가이드</p>
+    <p>G = Goodmorningpet · A~Z = 26개 연결 · N = Net(그물망) · 평생 주치의와 함께 스무 살까지</p>
+    <p class="g-footer-admin"><a href="../index.html?stats=1" data-track="guide:stats" data-track-label="가이드 푸터 · 통계">통계</a></p>
+  </footer>
+
+  <script src="../honeycomb.js"></script>
+  <script src="../analytics.js"></script>
+  <script src="guide.js"></script>
+</body>
+</html>

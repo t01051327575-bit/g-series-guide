@@ -3946,3 +3946,70 @@ textarea {
   }
 }
 
+
+
+/* ── NEW 활용 가이드 배너 (2026.12.23 · AI 검진보고서 5단계) ── */
+.new-guide-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(92deg, #0e8fa3 0%, #12a9bd 62%, #ff6b58 132%);
+  color: #ffffff;
+  text-decoration: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  box-shadow: 0 14px 34px rgba(5, 16, 32, 0.30);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.new-guide-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 44px rgba(5, 16, 32, 0.38);
+}
+.new-guide-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.new-guide-txt {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.new-guide-txt strong {
+  display: block;
+  font-size: 1.16rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.new-guide-txt span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.5;
+}
+.new-guide-go {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0a7e90;
+  font-size: 0.88rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .new-guide-banner { gap: 10px; padding: 14px 16px; }
+  .new-guide-go { width: 100%; justify-content: center; }
+}
