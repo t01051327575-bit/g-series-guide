@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AI 검진보고서 파일 업로드 빌더">
+  <defs>
+    <linearGradient id="hex" gradientUnits="userSpaceOnUse" x1="11" y1="8" x2="53" y2="56">
+      <stop offset="0%" stop-color="#E0F2FE" />
+      <stop offset="55%" stop-color="#A7F3D0" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+    <linearGradient id="tile" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64">
+      <stop offset="0%" stop-color="#0EA5E9" />
+      <stop offset="100%" stop-color="#0369A1" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#tile)" />
+  <polygon points="32.00,8.00 52.78,20.00 52.78,44.00 32.00,56.00 11.22,44.00 11.22,20.00" fill="none" stroke="url(#hex)" stroke-width="5.60" stroke-linejoin="round" />
+  <path d="M 37.94 22.50 A 11.20 11.20 0 1 0 43.20 32.00 H 33.20" fill="none" stroke="#FFFFFF" stroke-width="5.80" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
